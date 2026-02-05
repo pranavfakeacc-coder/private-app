@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ElderCare Connect Design System
+   Accessibility-First: High contrast, large touch targets, legible typography
+   All colors MUST be HSL
+*/
+
+@layer base {
+  :root {
+    /* Core Backgrounds */
+    --background: 210 20% 98%;
+    --foreground: 220 25% 10%;
+
+    /* Card Surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    /* Popover/Modal */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    /* Primary - Safety Red for SOS/Emergency */
+    --primary: 350 92% 44%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Soft Coral for warmth */
+    --secondary: 12 80% 95%;
+    --secondary-foreground: 12 60% 35%;
+
+    /* Muted surfaces */
+    --muted: 210 15% 95%;
+    --muted-foreground: 220 10% 45%;
+
+    /* Accent - Action Blue for navigation */
+    --accent: 200 85% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success - Health indicators */
+    --success: 145 65% 42%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning - Alerts */
+    --warning: 45 93% 55%;
+    --warning-foreground: 30 80% 20%;
+
+    /* Borders & Inputs */
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 200 85% 40%;
+
+    --radius: 1rem;
+
+    /* Custom ElderCare tokens */
+    --sos-gradient-start: 350 92% 44%;
+    --sos-gradient-end: 12 75% 55%;
+    --coral-soft: 12 80% 95%;
+    --coral-medium: 12 70% 85%;
+    --health-green: 145 65% 42%;
+    --calm-blue: 200 85% 40%;
+
+    /* Sidebar (keeping for compatibility) */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 220 10% 30%;
+    --sidebar-primary: 200 85% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 15% 95%;
+    --sidebar-accent-foreground: 220 25% 10%;
+    --sidebar-border: 220 15% 90%;
+    --sidebar-ring: 200 85% 40%;
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 210 20% 95%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 350 85% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 12 40% 20%;
+    --secondary-foreground: 12 60% 85%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 65%;
+
+    --accent: 200 75% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 145 55% 50%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 45 85% 50%;
+    --warning-foreground: 30 80% 15%;
+
+    --border: 220 15% 22%;
+    --input: 220 15% 22%;
+    --ring: 200 75% 50%;
+
+    --sos-gradient-start: 350 85% 55%;
+    --sos-gradient-end: 12 65% 50%;
+    --coral-soft: 12 40% 18%;
+    --coral-medium: 12 50% 25%;
+    --health-green: 145 55% 50%;
+    --calm-blue: 200 75% 50%;
+
+    --sidebar-background: 220 20% 10%;
+    --sidebar-foreground: 210 15% 85%;
+    --sidebar-primary: 200 75% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 200 75% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Accessibility: Larger default text */
+  html {
+    font-size: 18px;
+  }
+}
+
+@layer components {
+  /* SOS Button gradient */
+  .sos-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--sos-gradient-start)) 0%,
+      hsl(var(--sos-gradient-end)) 100%
+    );
+  }
+
+  .sos-gradient-hover {
+    background: linear-gradient(
+      135deg,
+      hsl(350 92% 38%) 0%,
+      hsl(12 75% 48%) 100%
+    );
+  }
+
+  /* Soft coral background */
+  .coral-soft-bg {
+    background-color: hsl(var(--coral-soft));
+  }
+
+  .coral-medium-bg {
+    background-color: hsl(var(--coral-medium));
+  }
+
+  /* Health status indicator */
+  .health-indicator {
+    background-color: hsl(var(--health-green));
+  }
+
+  /* Large touch target base */
+  .touch-target {
+    min-height: 56px;
+    min-width: 56px;
+  }
+
+  /* Card with soft shadow */
+  .elder-card {
+    @apply bg-card rounded-2xl shadow-sm border border-border/50;
+  }
+
+  /* Pulse animation for SOS */
+  .pulse-ring {
+    animation: pulse-ring 1.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.95);
+      opacity: 0.7;
+    }
+    50% {
+      transform: scale(1);
+      opacity: 0.3;
+    }
+    100% {
+      transform: scale(0.95);
+      opacity: 0.7;
+    }
+  }
+
+  /* Shake animation for alerts */
+  .shake {
+    animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+
+  @keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+  }
+
+  /* Countdown progress */
+  .countdown-progress {
+    animation: countdown-shrink 15s linear forwards;
+  }
+
+  @keyframes countdown-shrink {
+    from { width: 100%; }
+    to { width: 0%; }
+  }
+
+  /* Flash animation for fall alert */
+  .flash-warning {
+    animation: flash-warning 0.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes flash-warning {
+    from { background-color: hsl(45 93% 55%); }
+    to { background-color: hsl(45 93% 70%); }
+  }
+}
+
+@layer utilities {
+  /* Extra large text for elderly readability */
+  .text-elder-xl {
+    @apply text-2xl font-semibold leading-relaxed;
+  }
+
+  .text-elder-lg {
+    @apply text-xl font-medium leading-relaxed;
+  }
+
+  .text-elder-base {
+    @apply text-lg leading-relaxed;
+  }
+
+  .text-elder-sm {
+    @apply text-base leading-relaxed;
+  }
+}
